@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Magical Surprise for Niyati ✨</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            light: '#FFE29A',
+                            DEFAULT: '#D4AF37',
+                            dark: '#AA7C11',
+                        },
+                        romantic: {
+                            pink: '#FF69B4',
+                            gold: '#F39C12',
+                        }
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        outfit: ['"Outfit"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for standard icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- canvas-confetti library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        /* Custom Premium Design Styles */
+        body {
+            background: radial-gradient(circle at center, #1b0922 0%, #05010a 70%, #000000 100%);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Glassmorphism Styles */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px) saturate(120%);
+            -webkit-backdrop-filter: blur(16px) saturate(120%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-btn {
+            background: rgba(255, 105, 180, 0.1);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 105, 180, 0.25);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-btn:hover {
+            background: rgba(255, 105, 180, 0.2);
+            border-color: rgba(255, 105, 180, 0.5);
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.4);
+        }
+
+        .glass-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Page Transition Framework */
+        .page-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+            transform: translateY(20px);
+            padding: 1.5rem;
+        }
+
+        .page-screen.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        /* Gift Box Float Animation */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Gift Box 3D/CSS styling & Opening animations */
+        .gift-box {
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .gift-lid {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .gift-bow {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .gift-open .gift-lid {
+            transform: translateY(-50px) rotate(-15deg);
+            opacity: 0;
+        }
+
+        .gift-open .gift-bow {
+            transform: translateY(-60px) scale(0);
+            opacity: 0;
+        }
+
+        .gift-open .gift-body {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        /* Shake animation for incorrect password */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Pin-slot glow on active character */
+        .pin-slot.filled {
+            border-color: #FF69B4;
+            box-shadow: 0 0 12px rgba(255, 105, 180, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Velvet Curtain Styles */
+        .curtain {
+            background-image: repeating-linear-gradient(
+                to right,
+                rgba(0,0,0,0.3) 0px,
+                rgba(0,0,0,0.3) 15px,
+                rgba(255,255,255,0.06) 30px,
+                rgba(255,255,255,0.06) 45px,
+                rgba(0,0,0,0.3) 60px
+            ), linear-gradient(to right, #6b0000, #a00000, #6b0000);
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.9);
+            will-change: transform;
+        }
+
+        .curtain-container.opened #curtain-left {
+            transform: translateX(-100%) scaleX(0.7) skewY(2deg);
+        }
+
+        .curtain-container.opened #curtain-right {
+            transform: translateX(100%) scaleX(0.7) skewY(-2deg);
+        }
+
+        /* Candle Flame Flickering */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.9; }
+            20% { transform: scale(1.15, 0.9) rotate(2deg); opacity: 1; }
+            40% { transform: scale(0.9, 1.15) rotate(-3deg); opacity: 0.8; }
+            60% { transform: scale(1.05) rotate(1.5deg); opacity: 0.95; }
+            80% { transform: scale(0.95, 1.05) rotate(-1deg); opacity: 0.9; }
+        }
+
+        .animate-flicker {
+            animation: flicker 0.6s infinite alternate;
+        }
+
+        .candle-flame {
+            transition: transform 0.4s ease-out, opacity 0.4s ease-out, filter 0.4s ease-out;
+        }
+
+        .candle-flame.blown-out {
+            transform: scale(0);
+            opacity: 0;
+            filter: blur(4px);
+        }
+
+        /* Smoke Drift Animation */
+        @keyframes smoke-drift {
+            0% { transform: translateY(0) scaleX(1); opacity: 0.5; filter: blur(1px); }
+            50% { transform: translateY(-15px) translateX(-5px) scaleX(1.3); opacity: 0.25; filter: blur(2px); }
+            100% { transform: translateY(-35px) translateX(-10px) scaleX(1.6); opacity: 0; filter: blur(3px); }
+        }
+
+        .smoke.active {
+            animation: smoke-drift 1.8s ease-out forwards;
+        }
+
+        /* Age Unit Cards glow */
+        .time-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.05);
+            transition: all 0.3s ease;
+        }
+        .time-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Animated Ambient Halo */
+        .ambient-halo {
+            background: radial-gradient(circle, rgba(255,105,180,0.12) 0%, rgba(212,175,55,0.04) 50%, rgba(0,0,0,0) 70%);
+            animation: pulse-halo 8s infinite alternate ease-in-out;
+        }
+        @keyframes pulse-halo {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-outfit overflow-hidden select-none relative w-full h-screen">
+
+    <!-- Glowing Background Particles Canvas -->
+    <canvas id="particles-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Background Ambient Halo (Page 5 Visual depth) -->
+    <div class="absolute inset-0 w-full h-full ambient-halo pointer-events-none z-0"></div>
+
+    <!-- PAGE 1: THE GIFT BOX -->
+    <div id="page-1" class="page-screen active">
+        <div class="text-center max-w-sm flex flex-col items-center">
+            <h1 class="font-playfair text-3xl md:text-4xl text-gold-light font-bold mb-2 tracking-wide leading-tight">
+                A surprise awaits you... ✨
+            </h1>
+            <p class="text-pink-300 text-sm md:text-base font-light mb-12">
+                Something special, just for you 💖
+            </p>
+
+            <!-- 3D CSS Gift Box -->
+            <div id="gift-box-trigger" class="gift-container cursor-pointer relative w-64 h-64 flex items-center justify-center" onclick="openGift()">
+                <div id="gift-box" class="relative w-44 h-44 animate-float">
+                    <!-- Gift Lid -->
+                    <div class="gift-lid absolute -top-3 -left-2 w-48 h-8 bg-gradient-to-r from-pink-500 to-pink-400 rounded-md shadow-lg z-30">
+                        <!-- Horizontal lid ribbon -->
+                        <div class="absolute left-1/2 -translate-x-1/2 top-0 w-6 h-full bg-gradient-to-b from-yellow-300 to-yellow-500 shadow-sm"></div>
+                    </div>
+                    <!-- Gift Body -->
+                    <div class="gift-body absolute top-5 left-0 w-44 h-36 bg-gradient-to-br from-pink-600 to-pink-500 rounded-b-xl shadow-2xl z-20 overflow-hidden">
+                        <!-- Vertical Body Ribbon -->
+                        <div class="absolute left-1/2 -translate-x-1/2 top-0 w-6 h-full bg-gradient-to-r from-yellow-300 to-yellow-500 shadow-md"></div>
+                        <!-- Horizontal Body Ribbon -->
+                        <div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-6 bg-gradient-to-b from-yellow-300 to-yellow-500 shadow-md"></div>
+                    </div>
+                    <!-- Bow Ribbon Loops -->
+                    <div class="gift-bow absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-8 z-40 flex justify-between">
+                        <div class="w-9 h-8 border-4 border-yellow-400 rounded-full bg-transparent transform -rotate-[35deg] -translate-x-1"></div>
+                        <div class="w-9 h-8 border-4 border-yellow-400 rounded-full bg-transparent transform rotate-[35deg] translate-x-1"></div>
+                    </div>
+                    <!-- Glow Behind -->
+                    <div class="absolute -inset-4 bg-pink-500/25 rounded-full blur-2xl -z-10 animate-pulse"></div>
+                </div>
+            </div>
+
+            <p class="text-white/60 text-xs md:text-sm mt-12 animate-pulse font-light tracking-widest uppercase">
+                Tap the gift to open 🎁
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 2: PASSWORD SCREEN -->
+    <div id="page-2" class="page-screen">
+        <div class="text-center w-full max-w-sm">
+            <div class="flex justify-center mb-4">
+                <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center text-pink-400 text-2xl shadow-inner shadow-pink-500/10">
+                    <i id="lock-icon" class="fas fa-lock transition-transform duration-300"></i>
+                </div>
+            </div>
+            <h2 class="font-playfair text-2xl md:text-3xl font-bold text-white mb-1">
+                Birthday Surprise ❤️
+            </h2>
+            <p class="text-pink-300/80 text-sm font-light mb-1">
+                Enter the secret code 💕
+            </p>
+            <p class="text-white/40 text-[11px] font-light tracking-wider mb-5 uppercase animate-pulse">
+                Hint: 1509
+            </p>
+
+            <!-- circular PIN slots -->
+            <div id="pin-slots-container" class="flex gap-4 justify-center my-6">
+                <div class="pin-slot w-12 h-12 rounded-full border border-white/20 bg-black/40 backdrop-blur-md flex items-center justify-center text-xl font-bold text-gold-light transition-all duration-300"></div>
+                <div class="pin-slot w-12 h-12 rounded-full border border-white/20 bg-black/40 backdrop-blur-md flex items-center justify-center text-xl font-bold text-gold-light transition-all duration-300"></div>
+                <div class="pin-slot w-12 h-12 rounded-full border border-white/20 bg-black/40 backdrop-blur-md flex items-center justify-center text-xl font-bold text-gold-light transition-all duration-300"></div>
+                <div class="pin-slot w-12 h-12 rounded-full border border-white/20 bg-black/40 backdrop-blur-md flex items-center justify-center text-xl font-bold text-gold-light transition-all duration-300"></div>
+            </div>
+
+            <!-- Error message container -->
+            <div id="pin-error-msg" class="h-6 text-red-500 text-xs font-semibold tracking-wide mb-6 opacity-0 transition-opacity duration-300">
+                ❌ Wrong Code
+            </div>
+
+            <!-- Sleek Glassmorphism Keypad -->
+            <div class="grid grid-cols-3 gap-3 w-64 max-w-full mx-auto">
+                <button class="keypad-btn select-none h-12 rounded-full glass-card text-lg font-semibold flex items-center justify-center active:bg-pink-500/20 active:border-pink-500/40 transition-colors duration-100" onclick="inputDigit('1')">1</button>
+                <button class="keypad-btn select-none h-12 rounded-full glass-card text-lg font-semibold flex items-center justify-center active:bg-pink-500/20 active:border-pink-500/40 transition-colors duration-100" onclick="inputDigit('2')">2</button>
+                <button class="keypad-btn select-none h-12 rounded-full glass-card text-lg font-semibold flex items-center justify-center active:bg-pink-500/20 active:border-pink-500/40 transition-colors duration-100" onclick="inputDigit('3')">3</button>
+                <button class="keypad-btn select-none h-12 rounded-full glass-card text-lg font-semibold flex items-center justify-center active:bg-pink-500/20 active:border-pink-500/40 transition-colors duration-100" onclick="inputDigit('4')">4</button>
+                <button class="keypad-btn select-none h-12 rounded-full glass-card text-lg font-semibold flex items-center justify-center active:bg-pink-500/20 active:border-pink-500/40 transition-colors duration-100" onclick="inputDigit('5')">5</button>
+                <button class="keypad-btn select-none h-12 rounded-full glass-card text-lg font-semibold flex items-center justify-center active:bg-pink-500/20 active:border-pink-500/40 transition-colors duration-100" onclick="inputDigit('6')">6</button>
+                <button class="keypad-btn select-none h-12 rounded-full glass-card text-lg font-semibold flex items-center justify-center active:bg-pink-500/20 active:border-pink-500/40 transition-colors duration-100" onclick="inputDigit('7')">7</button>
+                <button class="keypad-btn select-none h-12 rounded-full glass-card text-lg font-semibold flex items-center justify-center active:bg-pink-500/20 active:border-pink-500/40 transition-colors duration-100" onclick="inputDigit('8')">8</button>
+                <button class="keypad-btn select-none h-12 rounded-full glass-card text-lg font-semibold flex items-center justify-center active:bg-pink-500/20 active:border-pink-500/40 transition-colors duration-100" onclick="inputDigit('9')">9</button>
+                <button class="keypad-btn select-none h-12 rounded-full glass-card text-sm text-pink-400 font-semibold flex items-center justify-center active:bg-pink-500/20 active:border-pink-500/40 transition-colors duration-100" onclick="deleteDigit()"><i class="fas fa-backspace"></i></button>
+                <button class="keypad-btn select-none h-12 rounded-full glass-card text-lg font-semibold flex items-center justify-center active:bg-pink-500/20 active:border-pink-500/40 transition-colors duration-100" onclick="inputDigit('0')">0</button>
+                <button class="keypad-btn select-none h-12 rounded-full glass-card text-pink-500/50 text-sm flex items-center justify-center pointer-events-none opacity-50"><i class="fas fa-heart"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: THE CURTAIN OVERLAY (Fades in over Page 4 when unlocked) -->
+    <div id="page-3-curtains" class="curtain-container fixed inset-0 w-full h-full z-40 hidden pointer-events-none">
+        <!-- Left Curtain -->
+        <div id="curtain-left" class="curtain absolute top-0 left-0 w-1/2 h-full transition-transform duration-[2200ms] ease-in-out origin-left flex items-center justify-end">
+            <!-- Curtain gold cord/tassel border -->
+            <div class="h-full w-[3px] bg-gradient-to-b from-yellow-200 via-yellow-500 to-yellow-200 shadow-lg shadow-yellow-500/20 opacity-70"></div>
+        </div>
+        <!-- Right Curtain -->
+        <div id="curtain-right" class="curtain absolute top-0 right-0 w-1/2 h-full transition-transform duration-[2200ms] ease-in-out origin-right flex items-center justify-start">
+            <!-- Curtain gold cord/tassel border -->
+            <div class="h-full w-[3px] bg-gradient-to-b from-yellow-200 via-yellow-500 to-yellow-200 shadow-lg shadow-yellow-500/20 opacity-70"></div>
+        </div>
+
+        <!-- Center Open Button -->
+        <div id="curtain-btn-wrapper" class="absolute inset-0 flex items-center justify-center z-50 transition-all duration-700">
+            <button onclick="partCurtains()" class="w-24 h-24 rounded-full bg-gradient-to-br from-pink-500 to-red-600 border border-yellow-400/40 text-white font-bold flex flex-col items-center justify-center gap-1 shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 pointer-events-auto">
+                <i class="fas fa-heart text-2xl animate-pulse"></i>
+                <span class="text-xs uppercase tracking-wider font-semibold">Open</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- PAGE 4: THE MESSAGE SCREEN -->
+    <div id="page-4" class="page-screen">
+        <div class="text-center w-full max-w-sm flex flex-col items-center">
+            <!-- Floating Teddy Bear -->
+            <div class="text-6xl md:text-7xl mb-8 animate-bounce" style="animation-duration: 2.5s;">🧸</div>
+            
+            <h3 class="font-playfair text-2xl md:text-3xl font-bold text-white mb-4 leading-snug">
+                There's something special I want to tell you...
+            </h3>
+            
+            <p class="text-pink-300/80 text-sm font-light mb-12">
+                That's why I made something special for you...
+            </p>
+
+            <button onclick="goToBirthdayPage()" class="glass-btn px-8 py-3 rounded-full text-gold-light text-base font-semibold tracking-wider flex items-center gap-2 shadow-lg">
+                Continue <i class="fas fa-sparkles text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Music Toggle Button (Fixed bottom right for screen 4 and 5) -->
+    <div id="music-toggle-container" class="absolute bottom-6 right-6 z-30 opacity-0 pointer-events-none transition-opacity duration-500">
+        <button id="music-btn" onclick="toggleMusic()" class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-pink-400 shadow-lg border border-pink-500/20 active:scale-95 transition-all duration-200">
+            <i id="music-icon" class="fas fa-volume-mute text-base"></i>
+        </button>
+    </div>
+
+    <!-- PAGE 5: THE GRAND BIRTHDAY SCREEN -->
+    <div id="page-5" class="page-screen">
+        <div class="text-center w-full max-w-md flex flex-col items-center overflow-y-auto max-h-[92vh] px-2 pt-4 pb-28 no-scrollbar">
+            <!-- Top Section -->
+            <div id="top-section" class="w-full flex flex-col items-center shrink-0">
+                <!-- Main Title & Heading -->
+                <h2 id="birthday-greeting" class="font-playfair text-3xl md:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-yellow-200 to-pink-400 font-bold mb-1 tracking-wide text-shadow-glow">
+                    Happy Birthday Niyati 🎂
+                </h2>
+                <p class="text-white/60 text-xs md:text-sm font-light mb-6 tracking-wide">
+                    The World Has Been Better Since ❤️
+                </p>
+
+                <!-- Live Age Timer Section -->
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-2 w-full mb-8 font-outfit">
+                    <div class="time-card rounded-xl p-2.5 flex flex-col justify-center items-center col-span-2 md:col-span-1">
+                        <span id="timer-years" class="text-xl md:text-2xl font-bold text-gold-light">00</span>
+                        <span class="text-[10px] text-white/50 uppercase tracking-widest mt-1">Years</span>
+                    </div>
+                    <div class="time-card rounded-xl p-2.5 flex flex-col justify-center items-center col-span-2 md:col-span-1">
+                        <span id="timer-days" class="text-xl md:text-2xl font-bold text-gold-light">0,000</span>
+                        <span class="text-[10px] text-white/50 uppercase tracking-widest mt-1">Days</span>
+                    </div>
+                    <div class="time-card rounded-xl p-2.5 flex flex-col justify-center items-center">
+                        <span id="timer-hours" class="text-lg md:text-xl font-bold text-gold-light">000,000</span>
+                        <span class="text-[9px] text-white/50 uppercase tracking-widest mt-1">Hours</span>
+                    </div>
+                    <div class="time-card rounded-xl p-2.5 flex flex-col justify-center items-center">
+                        <span id="timer-minutes" class="text-lg md:text-xl font-bold text-gold-light">0,000,000</span>
+                        <span class="text-[9px] text-white/50 uppercase tracking-widest mt-1">Minutes</span>
+                    </div>
+                    <div class="time-card rounded-xl p-2.5 flex flex-col justify-center items-center col-span-2 md:col-span-1">
+                        <span id="timer-seconds" class="text-lg md:text-xl font-bold text-gold-light">0,000,000</span>
+                        <span class="text-[9px] text-white/50 uppercase tracking-widest mt-1">Seconds</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Birthday Cake -->
+            <div id="cake-interactive" class="relative w-60 h-52 flex flex-col items-center justify-end cursor-pointer my-4 select-none shrink-0" onclick="blowCandles()">
+                <!-- Candles -->
+                <div class="flex gap-6 mb-[-6px] z-30">
+                    <!-- Candle '2' -->
+                    <div class="candle-wrapper relative flex flex-col items-center">
+                        <div class="candle-flame w-2.5 h-5 bg-gradient-to-t from-orange-600 via-yellow-400 to-yellow-100 rounded-full blur-[0.5px] animate-flicker origin-bottom"></div>
+                        <div class="w-0.5 h-1.5 bg-gray-500"></div>
+                        <div class="w-4 h-10 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-t-sm flex items-center justify-center text-[10px] font-bold text-pink-700 shadow-md">2</div>
+                        <!-- Smoke particle template -->
+                        <div class="smoke absolute -top-6 w-0.5 h-6 bg-white/30 rounded-full opacity-0 pointer-events-none"></div>
+                    </div>
+                    <!-- Candle '0' -->
+                    <div class="candle-wrapper relative flex flex-col items-center">
+                        <div class="candle-flame w-2.5 h-5 bg-gradient-to-t from-orange-600 via-yellow-400 to-yellow-100 rounded-full blur-[0.5px] animate-flicker origin-bottom"></div>
+                        <div class="w-0.5 h-1.5 bg-gray-500"></div>
+                        <div class="w-4 h-10 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-t-sm flex items-center justify-center text-[10px] font-bold text-pink-700 shadow-md">0</div>
+                        <!-- Smoke particle template -->
+                        <div class="smoke absolute -top-6 w-0.5 h-6 bg-white/30 rounded-full opacity-0 pointer-events-none"></div>
+                    </div>
+                </div>
+                <!-- Cake Layer 3 (Top) -->
+                <div class="w-24 h-7 bg-gradient-to-r from-pink-400 to-pink-300 rounded-t-md relative z-20 shadow-md border-b border-pink-500/20">
+                    <!-- Cream Frosting Drips -->
+                    <div class="absolute bottom-0 left-0 w-full h-1.5 bg-white/80 rounded-b-full flex justify-around">
+                        <span class="w-2 h-2 bg-white/80 rounded-full -mt-0.5"></span>
+                        <span class="w-2 h-2 bg-white/80 rounded-full -mt-0.5"></span>
+                        <span class="w-2 h-2 bg-white/80 rounded-full -mt-0.5"></span>
+                        <span class="w-2 h-2 bg-white/80 rounded-full -mt-0.5"></span>
+                    </div>
+                </div>
+                <!-- Cake Layer 2 (Middle) -->
+                <div class="w-36 h-10 bg-gradient-to-r from-pink-500 to-pink-400 relative z-10 shadow-md border-b border-pink-600/20">
+                    <!-- Gold sprinkles stripe -->
+                    <div class="w-full h-2 bg-yellow-100/90 absolute top-3.5 flex justify-between px-2">
+                        <span class="w-1 h-1 bg-yellow-400 rounded-full"></span>
+                        <span class="w-1 h-1 bg-pink-300 rounded-full"></span>
+                        <span class="w-1 h-1 bg-yellow-400 rounded-full"></span>
+                        <span class="w-1 h-1 bg-pink-300 rounded-full"></span>
+                    </div>
+                </div>
+                <!-- Cake Layer 1 (Bottom) -->
+                <div class="w-48 h-14 bg-gradient-to-r from-pink-600 to-pink-500 rounded-b-md relative z-0 shadow-lg">
+                    <!-- Frosting white border -->
+                    <div class="w-full h-2 bg-white/80 absolute top-5"></div>
+                    <div class="absolute top-1.5 w-full flex justify-around px-4">
+                        <span class="w-1.5 h-1.5 bg-yellow-300 rounded-full"></span>
+                        <span class="w-1.5 h-1.5 bg-white rounded-full"></span>
+                        <span class="w-1.5 h-1.5 bg-yellow-300 rounded-full"></span>
+                        <span class="w-1.5 h-1.5 bg-white rounded-full"></span>
+                        <span class="w-1.5 h-1.5 bg-yellow-300 rounded-full"></span>
+                    </div>
+                </div>
+                <!-- Cake Stand -->
+                <div class="w-56 h-2 bg-gradient-to-r from-gray-300 to-gray-400 rounded-full shadow-md z-10"></div>
+                <div class="w-20 h-3 bg-gradient-to-r from-gray-400 to-gray-500 rounded-b-md z-0"></div>
+            </div>
+
+            <!-- Interactive instructions -->
+            <p id="cake-instruction" class="text-white/50 text-xs mt-4 animate-pulse font-light tracking-wide">
+                Tap the cake to blow the candles 🎂
+            </p>
+
+            <!-- Final Birthday Message Overlay (Hidden initially) -->
+            <div id="final-message" class="opacity-0 max-h-0 scale-95 overflow-hidden transition-all duration-1000 flex flex-col items-center mt-4 w-full shrink-0">
+                <h3 class="font-playfair text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-400 to-yellow-300 drop-shadow-xl text-center py-2 flex flex-wrap justify-center items-center gap-2">
+                    <span class="text-yellow-300" style="text-shadow: none; -webkit-text-fill-color: initial;">🍰</span> Happy Birthday Niyati <span class="text-yellow-300" style="text-shadow: none; -webkit-text-fill-color: initial;">💛</span>
+                </h3>
+                <p class="text-pink-300/90 text-sm font-light text-center max-w-xs mt-1 px-4 leading-relaxed">
+                    May your year be as bright and beautiful as you are! Hope this little surprise brings a smile to your face today. 🌟✨
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO ENGINE (Web Audio API Synthesizer) -->
+    <script>
+        // Audio Context State Management
+        let audioCtx = null;
+        let bgMusicInterval = null;
+        let bgMusicPlaying = false;
+
+        // Initialize Audio context on first interaction
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Generic Note Synthesizer
+        function playNote(freq, startTime, duration, type = 'sine', volume = 0.1) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            
+            // Envelope details
+            gain.gain.setValueAtTime(0, startTime);
+            gain.gain.linearRampToValueAtTime(volume, startTime + 0.05); // Attack
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration); // Release
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+            return { osc, gain };
+        }
+
+        // Keypad click notes mapping (major scale)
+        const keypadTones = {
+            '1': 523.25, // C5
+            '2': 587.33, // D5
+            '3': 659.25, // E5
+            '4': 698.46, // F5
+            '5': 783.99, // G5
+            '6': 880.00, // A5
+            '7': 987.77, // B5
+            '8': 1046.50,// C6
+            '9': 1174.66,// D6
+            '0': 1318.51,// E6
+        };
+
+        function playKeypadSound(digit) {
+            initAudio();
+            const freq = keypadTones[digit] || 440;
+            const now = audioCtx.currentTime;
+            // High chime sound
+            playNote(freq, now, 0.25, 'sine', 0.12);
+            // Cute secondary harmony
+            playNote(freq * 1.5, now, 0.2, 'sine', 0.04);
+        }
+
+        function playDeleteSound() {
+            initAudio();
+            const now = audioCtx.currentTime;
+            playNote(349.23, now, 0.15, 'triangle', 0.1);
+        }
+
+        function playErrorSound() {
+            initAudio();
+            const now = audioCtx.currentTime;
+            // Discordant low sound
+            playNote(150, now, 0.35, 'sawtooth', 0.12);
+            playNote(147, now, 0.35, 'sawtooth', 0.12);
+        }
+
+        function playSuccessSound() {
+            initAudio();
+            const now = audioCtx.currentTime;
+            // Success Arpeggio: C5 -> E5 -> G5 -> C6
+            playNote(523.25, now, 0.4, 'sine', 0.1);
+            playNote(659.25, now + 0.1, 0.4, 'sine', 0.1);
+            playNote(783.99, now + 0.2, 0.4, 'sine', 0.1);
+            playNote(1046.50, now + 0.3, 0.8, 'sine', 0.1);
+            // Twinkle high harmonics
+            playNote(2093.00, now + 0.3, 0.6, 'sine', 0.05);
+        }
+
+        // Happy Birthday Song notes & frequencies
+        const hbdFrequencies = {
+            'G4': 392.00, 'A4': 440.00, 'B4': 493.88, 'C5': 523.25, 
+            'D5': 587.33, 'E5': 659.25, 'F5': 698.46, 'G5': 783.99,
+            'A5': 880.00, 'Bb5': 932.33, 'C6': 1046.50
+        };
+
+        const hbdNotes = [
+            { note: 'G4', dur: 0.75 }, { note: 'G4', dur: 0.25 }, { note: 'A4', dur: 1 }, { note: 'G4', dur: 1 }, { note: 'C5', dur: 1 }, { note: 'B4', dur: 2 },
+            { note: 'G4', dur: 0.75 }, { note: 'G4', dur: 0.25 }, { note: 'A4', dur: 1 }, { note: 'G4', dur: 1 }, { note: 'D5', dur: 1 }, { note: 'C5', dur: 2 },
+            { note: 'G4', dur: 0.75 }, { note: 'G4', dur: 0.25 }, { note: 'G5', dur: 1 }, { note: 'E5', dur: 1 }, { note: 'C5', dur: 1 }, { note: 'B4', dur: 1 }, { note: 'A4', dur: 2 },
+            { note: 'F5', dur: 0.75 }, { note: 'F5', dur: 0.25 }, { note: 'E5', dur: 1 }, { note: 'C5', dur: 1 }, { note: 'D5', dur: 1 }, { note: 'C5', dur: 2 }
+        ];
+
+        function playHBDSong() {
+            initAudio();
+            const now = audioCtx.currentTime;
+            let timeOffset = 0;
+            const beatDuration = 0.45; // Speed adjustment for retro music box sound
+            
+            hbdNotes.forEach(item => {
+                const freq = hbdFrequencies[item.note];
+                const noteDur = item.dur * beatDuration;
+                // Soft chime triangle wave
+                playNote(freq, now + timeOffset, noteDur, 'triangle', 0.12);
+                // Extra high chime shimmer
+                playNote(freq * 2, now + timeOffset, noteDur, 'sine', 0.04);
+                timeOffset += noteDur;
+            });
+        }
+
+        // Soft, romantic ambient looping background chords (Fmaj7 -> Cmaj -> Dm7 -> Bbmaj7)
+        const chordSeq = [
+            [174.61, 261.63, 329.63, 440.00], // F3, C4, E4, A4 (Fmaj7)
+            [130.81, 196.00, 261.63, 329.63], // C3, G3, C4, E4 (Cmaj)
+            [146.83, 220.00, 349.23, 440.00], // D3, A3, F4, A4 (Dm7)
+            [116.54, 174.61, 233.08, 293.66]  // Bb2, F3, Bb3, D4 (Bbmaj7)
+        ];
+        let currentChordIndex = 0;
+
+        function playNextChord() {
+            if (!bgMusicPlaying) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            const chord = chordSeq[currentChordIndex];
+            const chordDuration = 5.0; // Seconds per chord for a slow ambient drift
+            
+            chord.forEach((freq, index) => {
+                // Slightly arpeggiate/strum the chord entries
+                const noteStart = now + (index * 0.08);
+                // Base note has a smoother sine wave, higher chords have soft triangle pluck
+                const waveType = index === 0 ? 'sine' : 'triangle';
+                const volume = index === 0 ? 0.08 : 0.035;
+                
+                playNote(freq, noteStart, chordDuration - (index * 0.08), waveType, volume);
+                // Bell chime accent on topmost note
+                if (index === 3) {
+                    playNote(freq * 2, noteStart, chordDuration - 1.0, 'sine', 0.015);
+                }
+            });
+            
+            currentChordIndex = (currentChordIndex + 1) % chordSeq.length;
+            bgMusicInterval = setTimeout(playNextChord, (chordDuration - 0.2) * 1000);
+        }
+
+        function toggleMusic() {
+            initAudio();
+            const musicIcon = document.getElementById('music-icon');
+            const musicBtn = document.getElementById('music-btn');
+
+            if (!bgMusicPlaying) {
+                bgMusicPlaying = true;
+                musicIcon.className = "fas fa-music animate-spin";
+                musicIcon.style.animationDuration = "4s";
+                musicBtn.classList.add("border-pink-500", "bg-pink-500/20");
+                playNextChord();
+            } else {
+                bgMusicPlaying = false;
+                if (bgMusicInterval) {
+                    clearTimeout(bgMusicInterval);
+                    bgMusicInterval = null;
+                }
+                musicIcon.className = "fas fa-volume-mute";
+                musicIcon.style.animation = "";
+                musicBtn.classList.remove("border-pink-500", "bg-pink-500/20");
+            }
+        }
+    </script>
+
+    <!-- GENERAL FLOW & LOGIC SCRIPT -->
+    <script>
+        // State Variables
+        let currentPIN = "";
+        const correctPIN = "1509";
+        let isLocked = true;
+        let isBlownOut = false;
+
+        // Screen Transitions Helper
+        function switchScreen(fromId, toId) {
+            const fromEl = document.getElementById(fromId);
+            const toEl = document.getElementById(toId);
+
+            fromEl.classList.remove('active');
+            setTimeout(() => {
+                toEl.classList.add('active');
+            }, 600); // Wait for transition fade-out to complete
+        }
+
+        // PAGE 1: Open Gift Box
+        function openGift() {
+            const giftBox = document.getElementById('gift-box');
+            
+            // Play sweet slide note
+            initAudio();
+            playNote(587.33, audioCtx.currentTime, 0.4, 'sine', 0.1);
+            playNote(880.00, audioCtx.currentTime + 0.1, 0.5, 'sine', 0.1);
+
+            // Toggle Open Animation class
+            giftBox.classList.add('gift-open');
+
+            // Trigger minor confetti pop
+            confetti({
+                particleCount: 40,
+                spread: 60,
+                origin: { y: 0.55 },
+                colors: ['#FF69B4', '#FFE29A', '#FFFFFF']
+            });
+
+            // Transition to password page
+            setTimeout(() => {
+                switchScreen('page-1', 'page-2');
+            }, 1200);
+        }
+
+        // PAGE 2: Numeric Keypad & Code Checking
+        const pinSlots = document.querySelectorAll('.pin-slot');
+        const errorMsg = document.getElementById('pin-error-msg');
+        const slotsContainer = document.getElementById('pin-slots-container');
+        const lockIcon = document.getElementById('lock-icon');
+
+        function updatePINDisplay() {
+            for (let i = 0; i < pinSlots.length; i++) {
+                if (i < currentPIN.length) {
+                    pinSlots[i].innerText = currentPIN[i];
+                    pinSlots[i].classList.add('filled');
+                } else {
+                    pinSlots[i].innerText = "";
+                    pinSlots[i].classList.remove('filled');
+                }
+            }
+        }
+
+        function inputDigit(digit) {
+            if (currentPIN.length >= 4) return;
+            
+            currentPIN += digit;
+            playKeypadSound(digit);
+            updatePINDisplay();
+
+            if (currentPIN.length === 4) {
+                setTimeout(validatePIN, 300);
+            }
+        }
+
+        function deleteDigit() {
+            if (currentPIN.length === 0) return;
+            
+            currentPIN = currentPIN.slice(0, -1);
+            playDeleteSound();
+            updatePINDisplay();
+            errorMsg.classList.remove('opacity-100');
+            errorMsg.classList.add('opacity-0');
+        }
+
+        function validatePIN() {
+            if (currentPIN === correctPIN) {
+                // Correct pin behavior
+                isLocked = false;
+                playSuccessSound();
+                
+                // Unlock animation
+                lockIcon.className = "fas fa-lock-open text-green-400";
+                lockIcon.parentElement.classList.add("border-green-500", "shadow-green-500/20");
+                
+                confetti({
+                    particleCount: 50,
+                    spread: 70,
+                    origin: { y: 0.4 },
+                    colors: ['#FFE29A', '#D4AF37', '#FFFFFF']
+                });
+
+                setTimeout(() => {
+                    // Transition to curtain screen
+                    switchScreen('page-2', 'page-4');
+                    // Reveal curtains Overlay
+                    const curtainOverlay = document.getElementById('page-3-curtains');
+                    curtainOverlay.classList.remove('hidden');
+                }, 1000);
+            } else {
+                // Incorrect PIN logic
+                playErrorSound();
+                errorMsg.classList.remove('opacity-0');
+                errorMsg.classList.add('opacity-100');
+                
+                // Shake slots
+                slotsContainer.classList.add('animate-shake');
+                setTimeout(() => {
+                    slotsContainer.classList.remove('animate-shake');
+                    // Reset slots
+                    currentPIN = "";
+                    updatePINDisplay();
+                }, 600);
+            }
+        }
+
+        // PAGE 3: Curtains Parting Interaction
+        function partCurtains() {
+            initAudio();
+            playSuccessSound();
+
+            const curtainContainer = document.getElementById('page-3-curtains');
+            const btnWrapper = document.getElementById('curtain-btn-wrapper');
+
+            // Hide the open button
+            btnWrapper.classList.add('scale-0', 'opacity-0');
+
+            // Trigger curtains parting
+            curtainContainer.classList.add('opened');
+
+            // Fade in music toggle control on the revealed Message Screen (Page 4)
+            const musicToggle = document.getElementById('music-toggle-container');
+            musicToggle.classList.remove('pointer-events-none');
+            musicToggle.classList.add('opacity-100');
+
+            // Trigger autoplay of ambient music once interactive action is performed
+            setTimeout(() => {
+                if (!bgMusicPlaying) {
+                    toggleMusic();
+                }
+            }, 500);
+
+            // Entirely remove curtains DOM overlay after animation completes so it doesn't block clicks
+            setTimeout(() => {
+                curtainContainer.classList.add('hidden');
+            }, 2500);
+        }
+
+        // PAGE 4: Transition to birthday page
+        function goToBirthdayPage() {
+            switchScreen('page-4', 'page-5');
+        }
+
+        // PAGE 5: Live Age Timer Calculus
+        // Birthdate: July 18, 2005 00:00:00 (Sanika)
+        const birthDate = new Date("2006-09-15T00:00:00");
+
+        function updateAgeTimer() {
+            const now = new Date();
+            const diffMs = now - birthDate;
+
+            // Calculations
+            const diffSeconds = Math.floor(diffMs / 1000);
+            const diffMinutes = Math.floor(diffSeconds / 60);
+            const diffHours = Math.floor(diffMinutes / 60);
+            const diffDays = Math.floor(diffHours / 24);
+
+            // Exact years counting leap years properly
+            let years = now.getFullYear() - birthDate.getFullYear();
+            const m = now.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && now.getDate() < birthDate.getDate())) {
+                years--;
+            }
+
+            // Bind values with localization commas format
+            document.getElementById('timer-years').innerText = years.toLocaleString();
+            document.getElementById('timer-days').innerText = diffDays.toLocaleString();
+            document.getElementById('timer-hours').innerText = diffHours.toLocaleString();
+            document.getElementById('timer-minutes').innerText = diffMinutes.toLocaleString();
+            document.getElementById('timer-seconds').innerText = diffSeconds.toLocaleString();
+        }
+
+        // Start Timer Interval
+        setInterval(updateAgeTimer, 1000);
+        updateAgeTimer();
+
+        // PAGE 5: Blow Candles & Massive Confetti Explosion
+        function blowCandles() {
+            if (isBlownOut) return;
+            isBlownOut = true;
+
+            // Blow sound effect (Synthesized wind/noise burst + happy chimes)
+            initAudio();
+            const now = audioCtx.currentTime;
+            
+            // 1. Synthesize soft blow puff noise
+            const bufferSize = Math.floor(audioCtx.sampleRate * 0.3); // 0.3 seconds
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+            const noiseFilter = audioCtx.createBiquadFilter();
+            noiseFilter.type = 'lowpass';
+            noiseFilter.frequency.setValueAtTime(400, now);
+            noiseFilter.Q.setValueAtTime(2, now);
+            const noiseGain = audioCtx.createGain();
+            noiseGain.gain.setValueAtTime(0.3, now);
+            noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            
+            noise.connect(noiseFilter);
+            noiseFilter.connect(noiseGain);
+            noiseGain.connect(audioCtx.destination);
+            noise.start(now);
+
+            // 2. Play Retro Happy Birthday Melody
+            setTimeout(playHBDSong, 400);
+
+            // Extinguish candle flames & start smoke particles
+            const flames = document.querySelectorAll('.candle-flame');
+            const smokes = document.querySelectorAll('.smoke');
+
+            flames.forEach(flame => {
+                flame.classList.add('blown-out');
+            });
+
+            smokes.forEach(smoke => {
+                smoke.classList.add('active');
+            });
+
+            // Change instruction text
+            document.getElementById('cake-instruction').innerText = "Make a wish! 💫";
+            document.getElementById('cake-instruction').classList.remove('animate-pulse');
+
+            // Trigger Massive Confetti Explosion Loop (5 seconds)
+            const confettiDuration = 6 * 1000;
+            const endConfetti = Date.now() + confettiDuration;
+
+            (function frame() {
+                // Left canon
+                confetti({
+                    particleCount: 6,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.65 },
+                    colors: ['#FF69B4', '#FFE29A', '#D4AF37', '#FF1493', '#FFFFFF']
+                });
+                // Right canon
+                confetti({
+                    particleCount: 6,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.65 },
+                    colors: ['#FF69B4', '#FFE29A', '#D4AF37', '#FF1493', '#FFFFFF']
+                });
+
+                if (Date.now() < endConfetti) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // Reveal final birthday message block
+            const finalMsg = document.getElementById('final-message');
+            finalMsg.classList.remove('scale-95', 'opacity-0');
+            finalMsg.classList.add('scale-100', 'opacity-100');
+            finalMsg.style.maxHeight = "800px";
+
+            // Scroll greeting down slightly on small devices if necessary to see it
+            setTimeout(() => {
+                finalMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 600);
+        }
+    </script>
+
+    <!-- Canvas Interactive Floating Golden Particles Logic -->
+    <script>
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Mouse & Touch events track
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                mouse.x = e.touches[0].clientX;
+                mouse.y = e.touches[0].clientY;
+            }
+        });
+        window.addEventListener('touchend', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+        window.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        class Particle {
+            constructor() {
+                this.reset();
+                // Random starting Y coordinate so particles don't all appear from bottom at first load
+                this.y = Math.random() * canvas.height;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 80;
+                this.size = Math.random() * 2.5 + 0.6;
+                this.speedY = Math.random() * 0.6 + 0.15;
+                this.speedX = Math.sin(Math.random() * Math.PI * 2) * 0.25;
+                this.opacity = Math.random() * 0.5 + 0.15;
+                this.glow = Math.random() > 0.4;
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+
+                // Mouse interaction - gentle push
+                if (mouse.x != null && mouse.y != null) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 100) {
+                        const force = (100 - distance) / 100;
+                        this.x -= (dx / distance) * force * 2;
+                        this.y -= (dy / distance) * force * 2;
+                    }
+                }
+
+                if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
+                    this.reset();
+                    this.y = canvas.height + 10;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                
+                if (this.glow) {
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = '#FFE29A';
+                    ctx.fillStyle = `rgba(255, 226, 154, ${this.opacity})`;
+                } else {
+                    ctx.shadowBlur = 0;
+                    ctx.fillStyle = `rgba(255, 105, 180, ${this.opacity})`;
+                }
+                
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const numberOfParticles = Math.floor(window.innerWidth / 15);
+            for (let i = 0; i < numberOfParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
