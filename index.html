@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>A Magical Surprise for Niyati ✨</title>
+    <title>A Magical Surprise for Pranali ✨</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -39,9 +39,21 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         /* Custom Premium Design Styles */
+        html, body {
+            overflow-x: hidden;
+        }
+
         body {
             background: radial-gradient(circle at center, #1b0922 0%, #05010a 70%, #000000 100%);
             -webkit-tap-highlight-color: transparent;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
 
         /* Glassmorphism Styles */
@@ -230,10 +242,52 @@
             0% { transform: scale(0.9); opacity: 0.7; }
             100% { transform: scale(1.1); opacity: 1; }
         }
+
+        /* Page 6: Glowing ASCII / LED Portrait Styles */
+        #page-6 {
+            padding: 0;
+            background: radial-gradient(circle at 50% 44%, #0c0814 0%, #030306 68%, #020204 100%);
+            z-index: 15;
+        }
+
+        .back-pill-btn {
+            background: rgba(12, 10, 20, 0.62);
+            backdrop-filter: blur(12px) saturate(130%);
+            -webkit-backdrop-filter: blur(12px) saturate(130%);
+            border: 1px solid rgba(255, 226, 154, 0.22);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            transition: all 0.25s ease;
+        }
+        .back-pill-btn:hover {
+            background: rgba(255, 105, 180, 0.16);
+            border-color: rgba(255, 226, 154, 0.5);
+            box-shadow: 0 0 16px rgba(255, 105, 180, 0.28);
+        }
+        .back-pill-btn:active {
+            transform: scale(0.95);
+        }
+
+        #portrait-stage {
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .portrait-scanlines {
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0) 0px,
+                rgba(0, 0, 0, 0) 2px,
+                rgba(0, 0, 0, 0.22) 3px
+            );
+        }
+
+        .portrait-title-glow {
+            text-shadow: 0 0 18px rgba(255, 226, 154, 0.35), 0 0 32px rgba(255, 105, 180, 0.25);
+        }
     </style>
 </head>
-<body class="bg-black text-white font-outfit overflow-hidden select-none relative w-full h-screen">
-
+<body class="bg-black text-white font-outfit overflow-hidden select-none relative w-full h-screen h-[100dvh]">
+    <audio id="bg-music" src="./Birthday song.mp3" loop preload="auto"></audio>
     <!-- Glowing Background Particles Canvas -->
     <canvas id="particles-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
@@ -296,7 +350,7 @@
                 Enter the secret code 💕
             </p>
             <p class="text-white/40 text-[11px] font-light tracking-wider mb-5 uppercase animate-pulse">
-                Hint: 1509
+                Hint: 0712
             </p>
 
             <!-- circular PIN slots -->
@@ -381,37 +435,37 @@
 
     <!-- PAGE 5: THE GRAND BIRTHDAY SCREEN -->
     <div id="page-5" class="page-screen">
-        <div class="text-center w-full max-w-md flex flex-col items-center overflow-y-auto max-h-[92vh] px-2 pt-4 pb-28 no-scrollbar">
+        <div class="text-center w-full max-w-md md:max-w-2xl lg:max-w-3xl flex flex-col items-center overflow-y-auto max-h-[92vh] px-2 pt-4 pb-28 no-scrollbar">
             <!-- Top Section -->
             <div id="top-section" class="w-full flex flex-col items-center shrink-0">
                 <!-- Main Title & Heading -->
                 <h2 id="birthday-greeting" class="font-playfair text-3xl md:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-yellow-200 to-pink-400 font-bold mb-1 tracking-wide text-shadow-glow">
-                    Happy Birthday Niyati 🎂
+                    Happy Birthday Pranali 🎂
                 </h2>
                 <p class="text-white/60 text-xs md:text-sm font-light mb-6 tracking-wide">
                     The World Has Been Better Since ❤️
                 </p>
 
                 <!-- Live Age Timer Section -->
-                <div class="grid grid-cols-2 md:grid-cols-5 gap-2 w-full mb-8 font-outfit">
-                    <div class="time-card rounded-xl p-2.5 flex flex-col justify-center items-center col-span-2 md:col-span-1">
-                        <span id="timer-years" class="text-xl md:text-2xl font-bold text-gold-light">00</span>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-2 sm:gap-2.5 w-full mb-8 font-outfit">
+                    <div class="time-card min-w-0 rounded-xl p-2 sm:p-2.5 flex flex-col justify-center items-center col-span-2 md:col-span-1">
+                        <span id="timer-years" class="text-lg sm:text-xl md:text-lg lg:text-xl font-bold text-gold-light tabular-nums">00</span>
                         <span class="text-[10px] text-white/50 uppercase tracking-widest mt-1">Years</span>
                     </div>
-                    <div class="time-card rounded-xl p-2.5 flex flex-col justify-center items-center col-span-2 md:col-span-1">
-                        <span id="timer-days" class="text-xl md:text-2xl font-bold text-gold-light">0,000</span>
+                    <div class="time-card min-w-0 rounded-xl p-2 sm:p-2.5 flex flex-col justify-center items-center col-span-2 md:col-span-1">
+                        <span id="timer-days" class="text-lg sm:text-xl md:text-lg lg:text-xl font-bold text-gold-light tabular-nums">0,000</span>
                         <span class="text-[10px] text-white/50 uppercase tracking-widest mt-1">Days</span>
                     </div>
-                    <div class="time-card rounded-xl p-2.5 flex flex-col justify-center items-center">
-                        <span id="timer-hours" class="text-lg md:text-xl font-bold text-gold-light">000,000</span>
+                    <div class="time-card min-w-0 rounded-xl p-2 sm:p-2.5 flex flex-col justify-center items-center">
+                        <span id="timer-hours" class="text-base sm:text-lg md:text-base lg:text-lg font-bold text-gold-light tabular-nums">000,000</span>
                         <span class="text-[9px] text-white/50 uppercase tracking-widest mt-1">Hours</span>
                     </div>
-                    <div class="time-card rounded-xl p-2.5 flex flex-col justify-center items-center">
-                        <span id="timer-minutes" class="text-lg md:text-xl font-bold text-gold-light">0,000,000</span>
+                    <div class="time-card min-w-0 rounded-xl p-2 sm:p-2.5 flex flex-col justify-center items-center">
+                        <span id="timer-minutes" class="text-sm sm:text-lg md:text-sm lg:text-base font-bold text-gold-light tabular-nums whitespace-nowrap">0,000,000</span>
                         <span class="text-[9px] text-white/50 uppercase tracking-widest mt-1">Minutes</span>
                     </div>
-                    <div class="time-card rounded-xl p-2.5 flex flex-col justify-center items-center col-span-2 md:col-span-1">
-                        <span id="timer-seconds" class="text-lg md:text-xl font-bold text-gold-light">0,000,000</span>
+                    <div class="time-card min-w-0 rounded-xl p-2 sm:p-2.5 flex flex-col justify-center items-center col-span-2 md:col-span-1">
+                        <span id="timer-seconds" class="text-base sm:text-lg md:text-sm lg:text-base font-bold text-gold-light tabular-nums whitespace-nowrap">0,000,000</span>
                         <span class="text-[9px] text-white/50 uppercase tracking-widest mt-1">Seconds</span>
                     </div>
                 </div>
@@ -433,7 +487,7 @@
                     <div class="candle-wrapper relative flex flex-col items-center">
                         <div class="candle-flame w-2.5 h-5 bg-gradient-to-t from-orange-600 via-yellow-400 to-yellow-100 rounded-full blur-[0.5px] animate-flicker origin-bottom"></div>
                         <div class="w-0.5 h-1.5 bg-gray-500"></div>
-                        <div class="w-4 h-10 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-t-sm flex items-center justify-center text-[10px] font-bold text-pink-700 shadow-md">0</div>
+                        <div class="w-4 h-10 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-t-sm flex items-center justify-center text-[10px] font-bold text-pink-700 shadow-md">1</div>
                         <!-- Smoke particle template -->
                         <div class="smoke absolute -top-6 w-0.5 h-6 bg-white/30 rounded-full opacity-0 pointer-events-none"></div>
                     </div>
@@ -483,10 +537,47 @@
             <!-- Final Birthday Message Overlay (Hidden initially) -->
             <div id="final-message" class="opacity-0 max-h-0 scale-95 overflow-hidden transition-all duration-1000 flex flex-col items-center mt-4 w-full shrink-0">
                 <h3 class="font-playfair text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-400 to-yellow-300 drop-shadow-xl text-center py-2 flex flex-wrap justify-center items-center gap-2">
-                    <span class="text-yellow-300" style="text-shadow: none; -webkit-text-fill-color: initial;">🍰</span> Happy Birthday Niyati <span class="text-yellow-300" style="text-shadow: none; -webkit-text-fill-color: initial;">💛</span>
+                    <span class="text-yellow-300" style="text-shadow: none; -webkit-text-fill-color: initial;">🍰</span> Happy Birthday Pranali <span class="text-yellow-300" style="text-shadow: none; -webkit-text-fill-color: initial;">💛</span>
                 </h3>
-                <p class="text-pink-300/90 text-sm font-light text-center max-w-xs mt-1 px-4 leading-relaxed">
+                <p class="text-pink-300/90 text-sm font-light text-center max-w-xs sm:max-w-sm mt-1 px-4 leading-relaxed">
                     May your year be as bright and beautiful as you are! Hope this little surprise brings a smile to your face today. 🌟✨
+                </p>
+                <button onclick="switchScreen('page-5', 'page-6')" class="glass-btn mt-6 mb-2 px-7 py-3 rounded-full text-gold-light text-sm sm:text-base font-semibold tracking-wider flex items-center gap-2 shadow-[0_0_20px_rgba(255,105,180,0.35)] border border-pink-400/40 hover:shadow-[0_0_28px_rgba(255,226,154,0.45)]">
+                    <span>One More Surprise ✨</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 6: HIGH-CLARITY GLOWING ASCII / LED-GRID PORTRAIT -->
+    <div id="page-6" class="page-screen">
+        <!-- Digital Light Rain & Ambient Drizzle Canvas -->
+        <canvas id="rain-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+        <!-- Minimal Top-Left Back Pill -->
+        <button onclick="switchScreen('page-6', 'page-5')" class="back-pill-btn fixed top-4 left-4 z-30 px-3.5 py-1.5 rounded-full text-xs font-medium text-white/80 hover:text-gold-light flex items-center gap-1.5">
+            <span>← Back</span>
+        </button>
+
+        <!-- Centered Portrait & Typography Stage -->
+        <div class="relative z-10 w-full h-full flex flex-col items-center justify-center px-3 pt-12 pb-16 sm:py-8 overflow-hidden">
+            <!-- Subtle Ambient Glow Behind Portrait -->
+            <div class="absolute w-[78vw] max-w-md aspect-square rounded-full bg-gradient-to-tr from-pink-500/10 via-amber-300/10 to-pink-400/10 blur-3xl pointer-events-none"></div>
+
+            <!-- 3D Perspective Stage -->
+            <div id="portrait-stage" class="relative z-10 flex items-center justify-center">
+                <canvas id="drone-canvas" class="block touch-none rounded-2xl"></canvas>
+                <!-- Subtle Micro-Scanline Contrast Overlay -->
+                <div class="portrait-scanlines absolute inset-0 pointer-events-none rounded-2xl opacity-40"></div>
+            </div>
+
+            <!-- Glowing Typography Beneath Portrait -->
+            <div class="mt-3 sm:mt-4 text-center pointer-events-none select-none shrink-0 z-10">
+                <h2 class="portrait-title-glow font-playfair text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.28em] pl-[0.28em] text-transparent bg-clip-text bg-gradient-to-r from-[#FFE29A] via-[#FF9AD5] to-[#FFE29A]">
+                    PRANALI
+                </h2>
+                <p class="text-[11px] sm:text-xs tracking-[0.22em] pl-[0.22em] uppercase text-pink-200/75 font-light mt-1">
+                    Happy Birthday Pranali ✨
                 </p>
             </div>
         </div>
@@ -674,7 +765,7 @@
     <script>
         // State Variables
         let currentPIN = "";
-        const correctPIN = "1509";
+        const correctPIN = "0712";
         let isLocked = true;
         let isBlownOut = false;
 
@@ -683,9 +774,16 @@
             const fromEl = document.getElementById(fromId);
             const toEl = document.getElementById(toId);
 
+            if (fromId === 'page-6' && typeof stopDroneShow === 'function') {
+                stopDroneShow();
+            }
+
             fromEl.classList.remove('active');
             setTimeout(() => {
                 toEl.classList.add('active');
+                if (toId === 'page-6' && typeof startDroneShow === 'function') {
+                    startDroneShow();
+                }
             }, 600); // Wait for transition fade-out to complete
         }
 
@@ -835,7 +933,7 @@
 
         // PAGE 5: Live Age Timer Calculus
         // Birthdate: July 18, 2005 00:00:00 (Sanika)
-        const birthDate = new Date("2006-09-15T00:00:00");
+        const birthDate = new Date("2005-12-07T00:00:00");
 
         function updateAgeTimer() {
             const now = new Date();
@@ -1044,6 +1142,20 @@
             }
         }
 
+        let bgParticlesPaused = false;
+        let bgParticlesRafId = null;
+
+        function setBackgroundParticlesPaused(paused) {
+            if (bgParticlesPaused === paused) return;
+            bgParticlesPaused = paused;
+            if (paused && bgParticlesRafId !== null) {
+                cancelAnimationFrame(bgParticlesRafId);
+                bgParticlesRafId = null;
+            } else if (!paused && bgParticlesRafId === null) {
+                animateParticles();
+            }
+        }
+
         function initParticles() {
             particles = [];
             const numberOfParticles = Math.floor(window.innerWidth / 15);
@@ -1053,16 +1165,696 @@
         }
 
         function animateParticles() {
+            if (bgParticlesPaused) {
+                bgParticlesRafId = null;
+                return;
+            }
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             particles.forEach(p => {
                 p.update();
                 p.draw();
             });
-            requestAnimationFrame(animateParticles);
+            bgParticlesRafId = requestAnimationFrame(animateParticles);
         }
 
         initParticles();
         animateParticles();
+    </script>
+
+    <!-- PAGE 6: HIGH-CLARITY GLOWING MICRO-LED / ASCII DIGITAL RAIN PORTRAIT -->
+    <script>
+        (() => {
+            const droneCanvas = document.getElementById('drone-canvas');
+            const dCtx = droneCanvas.getContext('2d', { alpha: true });
+            const rainCanvas = document.getElementById('rain-canvas');
+            const rCtx = rainCanvas.getContext('2d', { alpha: true });
+            const portraitStage = document.getElementById('portrait-stage');
+
+            const PHOTO_PATH = './niyati.jpeg';
+            const ASCII_RAMP = '.,:;+*#%@';
+            const REVEAL_FINISH_TIME = 3.7;
+
+            let isActive = false;
+            let rafId = null;
+            let lastTime = 0;
+            let elapsed = 0;
+            let assemblyTime = 0;
+            let revealComplete = false;
+
+            let vw = window.innerWidth;
+            let vh = window.innerHeight;
+            let canvasW = 360;
+            let canvasH = 480;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+            let cellSize = 3.2;
+            let fontSize = 3.5;
+
+            // Offscreen pre-rendered layers for razor-sharp 60fps on desktop & mobile
+            const sampleCanvas = document.createElement('canvas');
+            const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+            const baseCanvas = document.createElement('canvas');
+            const baseCtx = baseCanvas.getContext('2d');
+            const revealedCanvas = document.createElement('canvas');
+            const revealedCtx = revealedCanvas.getContext('2d');
+            const glowCanvas = document.createElement('canvas');
+            const glowCtx = glowCanvas.getContext('2d');
+
+            let cells = [];
+            let cols = 0;
+            let rows = 0;
+            let builtForW = 0;
+            let builtForH = 0;
+            let pixelAccessBlocked = false;
+
+            // Rain & ambient drizzle particle pools
+            let rainDrops = [];
+            let impactSparks = [];
+            let ambientDrops = [];
+
+            // Load ./niyati.jpeg directly from folder
+            const portraitImg = new Image();
+            let imageLoaded = false;
+
+            portraitImg.onload = () => {
+                imageLoaded = true;
+                if (isActive) {
+                    setupPortraitDimensions();
+                    buildPortraitLayers();
+                    initRainReveal();
+                }
+            };
+            portraitImg.src = PHOTO_PATH;
+
+            // Pointer & ripple state for 3D tilt + interactive glow
+            const pointer = {
+                x: -9999,
+                y: -9999,
+                active: false,
+                normX: 0,
+                normY: 0,
+                smoothNormX: 0,
+                smoothNormY: 0,
+                lastRippleTime: 0
+            };
+            const ripples = [];
+
+            function setupPortraitDimensions() {
+                vw = window.innerWidth;
+                vh = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                // Full-screen rain canvas
+                rainCanvas.width = Math.floor(vw * dpr);
+                rainCanvas.height = Math.floor(vh * dpr);
+                rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                // Fine high-density grid spacing (~half previous size for crisp facial details)
+                const isMobile = vw < 640;
+                const isTablet = vw >= 640 && vw < 1024;
+                cellSize = isMobile ? 2.6 : (isTablet ? 3.0 : 3.2);
+                fontSize = Math.max(3, cellSize * 1.08);
+
+                const horizMargin = isMobile ? 28 : 64;
+                const vertReserved = isMobile ? 168 : 176;
+                const maxW = Math.min(vw - horizMargin, 540);
+                const maxH = Math.max(240, vh - vertReserved);
+
+                const naturalW = portraitImg.naturalWidth || 1200;
+                const naturalH = portraitImg.naturalHeight || 1600;
+                const aspect = naturalW / naturalH;
+
+                let targetW = maxW;
+                let targetH = targetW / aspect;
+                if (targetH > maxH) {
+                    targetH = maxH;
+                    targetW = targetH * aspect;
+                }
+
+                cols = Math.max(72, Math.floor(targetW / cellSize));
+                rows = Math.max(96, Math.floor(targetH / cellSize));
+                canvasW = Math.round(cols * cellSize);
+                canvasH = Math.round(rows * cellSize);
+
+                droneCanvas.width = Math.floor(canvasW * dpr);
+                droneCanvas.height = Math.floor(canvasH * dpr);
+                droneCanvas.style.width = `${canvasW}px`;
+                droneCanvas.style.height = `${canvasH}px`;
+                dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                initAmbientDrizzle();
+            }
+
+            function clampByte(v) {
+                return v < 0 ? 0 : (v > 255 ? 255 : v);
+            }
+
+            function buildPortraitLayers() {
+                if (!imageLoaded || canvasW === 0 || canvasH === 0) return;
+
+                builtForW = canvasW;
+                builtForH = canvasH;
+
+                baseCanvas.width = Math.floor(canvasW * dpr);
+                baseCanvas.height = Math.floor(canvasH * dpr);
+                baseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                baseCtx.clearRect(0, 0, canvasW, canvasH);
+
+                revealedCanvas.width = baseCanvas.width;
+                revealedCanvas.height = baseCanvas.height;
+                revealedCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                revealedCtx.clearRect(0, 0, canvasW, canvasH);
+
+                sampleCanvas.width = cols;
+                sampleCanvas.height = rows;
+                sampleCtx.clearRect(0, 0, cols, rows);
+                sampleCtx.imageSmoothingEnabled = true;
+                sampleCtx.imageSmoothingQuality = 'high';
+                sampleCtx.drawImage(portraitImg, 0, 0, cols, rows);
+
+                cells = [];
+                pixelAccessBlocked = false;
+
+                try {
+                    const imgData = sampleCtx.getImageData(0, 0, cols, rows).data;
+
+                    baseCtx.textAlign = 'center';
+                    baseCtx.textBaseline = 'middle';
+                    baseCtx.font = `700 ${fontSize.toFixed(2)}px "Courier New", Consolas, monospace`;
+
+                    const ledSize = cellSize * 0.84;
+
+                    for (let r = 0; r < rows; r++) {
+                        const vEdge = Math.abs((r / (rows - 1)) - 0.5) * 2;
+                        const rowFade = vEdge > 0.88 ? Math.max(0, 1 - (vEdge - 0.88) / 0.12) : 1;
+
+                        for (let c = 0; c < cols; c++) {
+                            const uEdge = Math.abs((c / (cols - 1)) - 0.5) * 2;
+                            const colFade = uEdge > 0.88 ? Math.max(0, 1 - (uEdge - 0.88) / 0.12) : 1;
+                            const edgeFade = Math.min(rowFade, colFade);
+                            if (edgeFade <= 0.02) continue;
+
+                            const idx = (r * cols + c) * 4;
+                            let rawR = imgData[idx];
+                            let rawG = imgData[idx + 1];
+                            let rawB = imgData[idx + 2];
+                            const rawA = imgData[idx + 3] / 255;
+
+                            // 3x3 unsharp-mask local sharpening for crisp eyes, lashes, smile & hair
+                            if (r > 0 && r < rows - 1 && c > 0 && c < cols - 1) {
+                                const iL = idx - 4;
+                                const iR = idx + 4;
+                                const iU = idx - cols * 4;
+                                const iD = idx + cols * 4;
+                                const avgR = (imgData[iL] + imgData[iR] + imgData[iU] + imgData[iD]) * 0.25;
+                                const avgG = (imgData[iL + 1] + imgData[iR + 1] + imgData[iU + 1] + imgData[iD + 1]) * 0.25;
+                                const avgB = (imgData[iL + 2] + imgData[iR + 2] + imgData[iU + 2] + imgData[iD + 2]) * 0.25;
+                                rawR = clampByte(rawR + 0.45 * (rawR - avgR));
+                                rawG = clampByte(rawG + 0.45 * (rawG - avgG));
+                                rawB = clampByte(rawB + 0.45 * (rawB - avgB));
+                            }
+
+                            const lum = ((0.299 * rawR + 0.587 * rawG + 0.114 * rawB) / 255) * rawA;
+                            const normLum = Math.max(0, Math.min(1, (lum - 0.03) * 1.12));
+                            const adjLum = Math.pow(normLum, 0.85) * edgeFade;
+                            if (adjLum < 0.035) continue;
+
+                            const cr = clampByte(Math.round((rawR - 128) * 1.08 + 128 * 1.14));
+                            const cg = clampByte(Math.round((rawG - 128) * 1.08 + 128 * 1.12));
+                            const cb = clampByte(Math.round((rawB - 128) * 1.08 + 128 * 1.1));
+
+                            const charIdx = Math.min(
+                                ASCII_RAMP.length - 1,
+                                Math.floor(adjLum * (ASCII_RAMP.length - 0.01))
+                            );
+                            const ch = ASCII_RAMP[charIdx];
+                            const cx = (c + 0.5) * cellSize;
+                            const cy = (r + 0.5) * cellSize;
+
+                            // Dense micro-LED pixel core so facial features stay smooth & razor-sharp
+                            baseCtx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${(0.22 + adjLum * 0.58).toFixed(3)})`;
+                            baseCtx.fillRect(cx - ledSize * 0.5, cy - ledSize * 0.5, ledSize, ledSize);
+
+                            // Tiny glowing ASCII character layered on top
+                            const charAlpha = Math.min(1, 0.46 + adjLum * 0.6);
+                            baseCtx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${charAlpha.toFixed(3)})`;
+                            baseCtx.fillText(ch, cx, cy);
+
+                            cells.push({
+                                col: c,
+                                row: r,
+                                cx,
+                                cy,
+                                r: cr,
+                                g: cg,
+                                b: cb,
+                                lum: adjLum,
+                                ch
+                            });
+                        }
+                    }
+                } catch (err) {
+                    // Fallback if opened over file:// where local canvas pixels cannot be read
+                    pixelAccessBlocked = true;
+                    baseCtx.drawImage(portraitImg, 0, 0, canvasW, canvasH);
+                    baseCtx.globalCompositeOperation = 'destination-in';
+                    const vig = baseCtx.createRadialGradient(
+                        canvasW * 0.5, canvasH * 0.48, canvasW * 0.34,
+                        canvasW * 0.5, canvasH * 0.5, Math.max(canvasW, canvasH) * 0.58
+                    );
+                    vig.addColorStop(0, 'rgba(255,255,255,1)');
+                    vig.addColorStop(0.8, 'rgba(255,255,255,0.88)');
+                    vig.addColorStop(1, 'rgba(255,255,255,0)');
+                    baseCtx.fillStyle = vig;
+                    baseCtx.fillRect(0, 0, canvasW, canvasH);
+                    baseCtx.globalCompositeOperation = 'source-over';
+                }
+
+                // Downsampled optical LED bloom buffer
+                glowCanvas.width = Math.max(1, Math.floor(canvasW / 3));
+                glowCanvas.height = Math.max(1, Math.floor(canvasH / 3));
+                glowCtx.clearRect(0, 0, glowCanvas.width, glowCanvas.height);
+                glowCtx.imageSmoothingEnabled = true;
+                glowCtx.imageSmoothingQuality = 'high';
+                glowCtx.drawImage(baseCanvas, 0, 0, glowCanvas.width, glowCanvas.height);
+
+                if (revealComplete) {
+                    revealedCtx.drawImage(baseCanvas, 0, 0, canvasW, canvasH);
+                }
+            }
+
+            function initAmbientDrizzle() {
+                ambientDrops = [];
+                const count = vw < 640 ? 36 : 58;
+                for (let i = 0; i < count; i++) {
+                    const isGold = Math.random() > 0.45;
+                    ambientDrops.push({
+                        x: Math.random() * vw,
+                        y: Math.random() * vh,
+                        len: 26 + Math.random() * 44,
+                        speed: 140 + Math.random() * 180,
+                        alpha: 0.14 + Math.random() * 0.22,
+                        rgb: isGold ? '255, 226, 154' : '255, 105, 180'
+                    });
+                }
+            }
+
+            function initRainReveal() {
+                rainDrops = [];
+                impactSparks = [];
+                revealComplete = false;
+                assemblyTime = 0;
+                rainCanvas.style.zIndex = '20';
+
+                if (revealedCanvas.width > 0) {
+                    revealedCtx.clearRect(0, 0, canvasW, canvasH);
+                }
+
+                const stride = 3;
+                const dropTargets = [];
+
+                if (!pixelAccessBlocked && cells.length > 0) {
+                    for (let i = 0; i < cells.length; i++) {
+                        const cell = cells[i];
+                        if (cell.col % stride === 0 && cell.row % stride === 0) {
+                            dropTargets.push(cell);
+                        }
+                    }
+                } else {
+                    for (let r = 0; r < rows; r += stride) {
+                        for (let c = 0; c < cols; c += stride) {
+                            dropTargets.push({
+                                cx: (c + 0.5) * cellSize,
+                                cy: (r + 0.5) * cellSize,
+                                r: 255,
+                                g: 226,
+                                b: 154,
+                                ch: ASCII_RAMP[(r + c) % ASCII_RAMP.length]
+                            });
+                        }
+                    }
+                }
+
+                for (let i = 0; i < dropTargets.length; i++) {
+                    const t = dropTargets[i];
+                    const rowRatio = t.cy / canvasH;
+                    const launchTime = rowRatio * 1.85 + Math.random() * 0.8;
+                    const speed = 520 + Math.random() * 380;
+
+                    const paletteRoll = Math.random();
+                    let rgb;
+                    if (paletteRoll < 0.45) {
+                        rgb = `${t.r}, ${t.g}, ${t.b}`;
+                    } else if (paletteRoll < 0.75) {
+                        rgb = '255, 226, 154';
+                    } else {
+                        rgb = '255, 105, 180';
+                    }
+
+                    rainDrops.push({
+                        cx: t.cx,
+                        cy: t.cy,
+                        y: -25 - Math.random() * 140,
+                        len: 26 + Math.random() * 34,
+                        speed,
+                        launchTime,
+                        rgb,
+                        ch: t.ch,
+                        landed: false
+                    });
+                }
+            }
+
+            function stampPortraitPatch(cx, cy) {
+                const patchSize = cellSize * (vw < 640 ? 4.4 : 4.2);
+                const half = patchSize * 0.5;
+                const sx = Math.max(0, cx - half);
+                const sy = Math.max(0, cy - half);
+                const sw = Math.min(canvasW - sx, patchSize);
+                const sh = Math.min(canvasH - sy, patchSize);
+                if (sw <= 0 || sh <= 0) return;
+
+                revealedCtx.drawImage(
+                    baseCanvas,
+                    sx * dpr, sy * dpr, sw * dpr, sh * dpr,
+                    sx, sy, sw, sh
+                );
+            }
+
+            function spawnRipple(x, y, maxR = 115, alpha = 0.75) {
+                ripples.push({ x, y, r: 6, maxR, alpha });
+                if (ripples.length > 6) ripples.shift();
+            }
+
+            function renderRainLayer(dt, offsetX, offsetY) {
+                rCtx.clearRect(0, 0, vw, vh);
+                rCtx.save();
+                rCtx.globalCompositeOperation = 'lighter';
+
+                // 1. Subtle continuous ambient light-rain drizzle (soft golden & pink background streaks)
+                for (let i = 0; i < ambientDrops.length; i++) {
+                    const ad = ambientDrops[i];
+                    ad.y += ad.speed * dt;
+                    if (ad.y - ad.len > vh) {
+                        ad.y = -20 - Math.random() * 60;
+                        ad.x = Math.random() * vw;
+                    }
+                    const grad = rCtx.createLinearGradient(ad.x, ad.y - ad.len, ad.x, ad.y);
+                    grad.addColorStop(0, `rgba(${ad.rgb}, 0)`);
+                    grad.addColorStop(1, `rgba(${ad.rgb}, ${ad.alpha})`);
+                    rCtx.strokeStyle = grad;
+                    rCtx.lineWidth = 1.2;
+                    rCtx.beginPath();
+                    rCtx.moveTo(ad.x, ad.y - ad.len);
+                    rCtx.lineTo(ad.x, ad.y);
+                    rCtx.stroke();
+                }
+
+                // 2. Active falling drops building the portrait from top to bottom
+                if (!revealComplete) {
+                    let activeCount = 0;
+                    rCtx.textAlign = 'center';
+                    rCtx.textBaseline = 'middle';
+                    rCtx.font = '700 8px "Courier New", Consolas, monospace';
+
+                    for (let i = 0; i < rainDrops.length; i++) {
+                        const drop = rainDrops[i];
+                        if (drop.landed) continue;
+
+                        if (assemblyTime < drop.launchTime) {
+                            activeCount++;
+                            continue;
+                        }
+
+                        drop.y += drop.speed * dt;
+                        const screenX = offsetX + drop.cx;
+                        const targetScreenY = offsetY + drop.cy;
+
+                        if (drop.y >= targetScreenY) {
+                            drop.landed = true;
+                            stampPortraitPatch(drop.cx, drop.cy);
+
+                            if (impactSparks.length < 180) {
+                                impactSparks.push({
+                                    x: screenX,
+                                    y: targetScreenY,
+                                    rgb: drop.rgb,
+                                    life: 1.0
+                                });
+                            }
+                            continue;
+                        }
+
+                        activeCount++;
+                        const tailY = drop.y - drop.len;
+                        const grad = rCtx.createLinearGradient(screenX, tailY, screenX, drop.y);
+                        grad.addColorStop(0, `rgba(${drop.rgb}, 0)`);
+                        grad.addColorStop(0.7, `rgba(${drop.rgb}, 0.55)`);
+                        grad.addColorStop(1, 'rgba(255, 255, 255, 0.95)');
+
+                        rCtx.strokeStyle = grad;
+                        rCtx.lineWidth = 1.5;
+                        rCtx.beginPath();
+                        rCtx.moveTo(screenX, tailY);
+                        rCtx.lineTo(screenX, drop.y);
+                        rCtx.stroke();
+
+                        rCtx.fillStyle = 'rgba(255, 250, 235, 0.9)';
+                        rCtx.fillText(drop.ch, screenX, drop.y);
+                    }
+
+                    for (let i = impactSparks.length - 1; i >= 0; i--) {
+                        const sp = impactSparks[i];
+                        sp.life -= dt * 3.8;
+                        if (sp.life <= 0) {
+                            impactSparks.splice(i, 1);
+                            continue;
+                        }
+                        rCtx.fillStyle = `rgba(${sp.rgb}, ${(sp.life * 0.75).toFixed(3)})`;
+                        rCtx.beginPath();
+                        rCtx.arc(sp.x, sp.y, 1.4 + sp.life * 1.2, 0, Math.PI * 2);
+                        rCtx.fill();
+                    }
+
+                    if (activeCount === 0 || assemblyTime >= REVEAL_FINISH_TIME) {
+                        revealComplete = true;
+                        revealedCtx.clearRect(0, 0, canvasW, canvasH);
+                        revealedCtx.drawImage(baseCanvas, 0, 0, canvasW, canvasH);
+                        rainCanvas.style.zIndex = '0';
+                    }
+                } else if (impactSparks.length > 0) {
+                    for (let i = impactSparks.length - 1; i >= 0; i--) {
+                        const sp = impactSparks[i];
+                        sp.life -= dt * 3.8;
+                        if (sp.life <= 0) {
+                            impactSparks.splice(i, 1);
+                            continue;
+                        }
+                        rCtx.fillStyle = `rgba(${sp.rgb}, ${(sp.life * 0.75).toFixed(3)})`;
+                        rCtx.beginPath();
+                        rCtx.arc(sp.x, sp.y, 1.4 + sp.life * 1.2, 0, Math.PI * 2);
+                        rCtx.fill();
+                    }
+                }
+
+                rCtx.restore();
+            }
+
+            function renderFrame(now) {
+                if (!isActive) {
+                    rafId = null;
+                    return;
+                }
+
+                const dt = Math.min(0.05, (now - lastTime) / 1000 || 0.016);
+                lastTime = now;
+                elapsed += dt;
+                assemblyTime += dt;
+
+                // Smooth 3D perspective tilt & gentle breathing motion
+                const targetNormX = pointer.active ? pointer.normX : 0;
+                const targetNormY = pointer.active ? pointer.normY : 0;
+                pointer.smoothNormX += (targetNormX - pointer.smoothNormX) * 0.08;
+                pointer.smoothNormY += (targetNormY - pointer.smoothNormY) * 0.08;
+
+                const breathScale = 1 + Math.sin(elapsed * 1.15) * 0.011;
+                const rotY = pointer.smoothNormX * 6.0 + Math.sin(elapsed * 0.55) * 1.8;
+                const rotX = -pointer.smoothNormY * 5.0 + Math.cos(elapsed * 0.45) * 1.4;
+                portraitStage.style.transform =
+                    `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${breathScale.toFixed(4)})`;
+
+                dCtx.clearRect(0, 0, canvasW, canvasH);
+
+                if (!imageLoaded) {
+                    renderRainLayer(dt, (vw - canvasW) * 0.5, (vh - canvasH) * 0.45);
+                    rafId = requestAnimationFrame(renderFrame);
+                    return;
+                }
+
+                if (builtForW !== canvasW || builtForH !== canvasH) {
+                    buildPortraitLayers();
+                    initRainReveal();
+                }
+
+                const rect = droneCanvas.getBoundingClientRect();
+                const offsetX = rect.width > 0 ? rect.left : (vw - canvasW) * 0.5;
+                const offsetY = rect.height > 0 ? rect.top : (vh - canvasH) * 0.45;
+
+                // Update rain & stamp landed portrait cells onto revealedCanvas
+                renderRainLayer(dt, offsetX, offsetY);
+
+                // 1. Draw progressively revealed (or fully formed) razor-sharp portrait
+                dCtx.save();
+                dCtx.drawImage(revealedCanvas, 0, 0, canvasW, canvasH);
+
+                // Subtle optical LED bloom + gentle traveling shimmer once revealed
+                if (revealComplete) {
+                    dCtx.globalCompositeOperation = 'lighter';
+                    dCtx.globalAlpha = 0.2 + Math.sin(elapsed * 1.6) * 0.04;
+                    dCtx.drawImage(glowCanvas, 0, 0, canvasW, canvasH);
+
+                    const waveProgress = ((elapsed * 0.2) % 1.4) - 0.2;
+                    const waveY = waveProgress * canvasH;
+                    const waveBand = Math.max(70, canvasH * 0.2);
+                    const waveGrad = dCtx.createLinearGradient(0, waveY - waveBand, 0, waveY + waveBand);
+                    waveGrad.addColorStop(0, 'rgba(255, 226, 154, 0)');
+                    waveGrad.addColorStop(0.5, 'rgba(255, 226, 154, 0.12)');
+                    waveGrad.addColorStop(1, 'rgba(255, 105, 180, 0)');
+                    dCtx.fillStyle = waveGrad;
+                    dCtx.fillRect(0, Math.max(0, waveY - waveBand), canvasW, waveBand * 2);
+                }
+                dCtx.restore();
+
+                // 2. Interactive mouse / touch ripple glow & local character illumination
+                if ((pointer.active || ripples.length > 0) && assemblyTime >= 1.0) {
+                    dCtx.save();
+                    dCtx.globalCompositeOperation = 'lighter';
+
+                    if (pointer.active) {
+                        const pGrad = dCtx.createRadialGradient(pointer.x, pointer.y, 2, pointer.x, pointer.y, 64);
+                        pGrad.addColorStop(0, 'rgba(255, 226, 154, 0.2)');
+                        pGrad.addColorStop(0.55, 'rgba(255, 105, 180, 0.1)');
+                        pGrad.addColorStop(1, 'rgba(255, 105, 180, 0)');
+                        dCtx.fillStyle = pGrad;
+                        dCtx.beginPath();
+                        dCtx.arc(pointer.x, pointer.y, 64, 0, Math.PI * 2);
+                        dCtx.fill();
+
+                        // Brighten high-density ASCII glyphs around cursor / finger
+                        if (!pixelAccessBlocked && cells.length > 0) {
+                            const rad = 46;
+                            const radSq = rad * rad;
+                            dCtx.textAlign = 'center';
+                            dCtx.textBaseline = 'middle';
+                            dCtx.font = `700 ${fontSize.toFixed(2)}px "Courier New", Consolas, monospace`;
+                            for (let i = 0; i < cells.length; i += 2) {
+                                const cell = cells[i];
+                                const dx = cell.cx - pointer.x;
+                                if (dx < -rad || dx > rad) continue;
+                                const dy = cell.cy - pointer.y;
+                                if (dy < -rad || dy > rad) continue;
+                                const dSq = dx * dx + dy * dy;
+                                if (dSq < radSq) {
+                                    const boost = (1 - Math.sqrt(dSq) / rad) * 0.72;
+                                    const hr = Math.min(255, cell.r + 50);
+                                    const hg = Math.min(255, cell.g + 40);
+                                    const hb = Math.min(255, cell.b + 30);
+                                    dCtx.fillStyle = `rgba(${hr}, ${hg}, ${hb}, ${boost.toFixed(3)})`;
+                                    dCtx.fillText(cell.ch, cell.cx, cell.cy);
+                                }
+                            }
+                        }
+                    }
+
+                    for (let i = ripples.length - 1; i >= 0; i--) {
+                        const rp = ripples[i];
+                        rp.r += 155 * dt;
+                        rp.alpha -= 1.05 * dt;
+                        if (rp.alpha <= 0 || rp.r >= rp.maxR) {
+                            ripples.splice(i, 1);
+                            continue;
+                        }
+                        dCtx.strokeStyle = `rgba(255, 226, 154, ${(rp.alpha * 0.45).toFixed(3)})`;
+                        dCtx.lineWidth = 1.5;
+                        dCtx.beginPath();
+                        dCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+                        dCtx.stroke();
+                    }
+
+                    dCtx.restore();
+                }
+
+                rafId = requestAnimationFrame(renderFrame);
+            }
+
+            // Mouse & Touch interaction on portrait canvas
+            function updatePointerFromClient(clientX, clientY, forceRipple = false) {
+                const rect = droneCanvas.getBoundingClientRect();
+                if (rect.width <= 0 || rect.height <= 0) return;
+                pointer.x = ((clientX - rect.left) / rect.width) * canvasW;
+                pointer.y = ((clientY - rect.top) / rect.height) * canvasH;
+                pointer.active = true;
+                pointer.normX = ((clientX - rect.left) / rect.width - 0.5) * 2;
+                pointer.normY = ((clientY - rect.top) / rect.height - 0.5) * 2;
+
+                const now = performance.now();
+                if (forceRipple || now - pointer.lastRippleTime > 120) {
+                    pointer.lastRippleTime = now;
+                    spawnRipple(pointer.x, pointer.y, forceRipple ? 125 : 85, forceRipple ? 0.85 : 0.45);
+                }
+            }
+
+            droneCanvas.addEventListener('mousemove', (e) => updatePointerFromClient(e.clientX, e.clientY, false));
+            droneCanvas.addEventListener('mousedown', (e) => updatePointerFromClient(e.clientX, e.clientY, true));
+            droneCanvas.addEventListener('mouseleave', () => { pointer.active = false; });
+
+            droneCanvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length > 0) {
+                    updatePointerFromClient(e.touches[0].clientX, e.touches[0].clientY, true);
+                }
+            }, { passive: true });
+            droneCanvas.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) {
+                    updatePointerFromClient(e.touches[0].clientX, e.touches[0].clientY, false);
+                }
+            }, { passive: true });
+            droneCanvas.addEventListener('touchend', () => { pointer.active = false; });
+
+            window.addEventListener('resize', () => {
+                if (!isActive) return;
+                setupPortraitDimensions();
+                buildPortraitLayers();
+                if (!revealComplete) {
+                    initRainReveal();
+                }
+            });
+
+            // Page 6 lifecycle hooks (called by switchScreen)
+            window.startDroneShow = function () {
+                setBackgroundParticlesPaused(true);
+                setupPortraitDimensions();
+                if (imageLoaded) {
+                    buildPortraitLayers();
+                    initRainReveal();
+                } else {
+                    revealComplete = false;
+                    assemblyTime = 0;
+                    rainCanvas.style.zIndex = '20';
+                }
+                isActive = true;
+                lastTime = performance.now();
+                if (rafId !== null) cancelAnimationFrame(rafId);
+                rafId = requestAnimationFrame(renderFrame);
+            };
+
+            window.stopDroneShow = function () {
+                isActive = false;
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                setBackgroundParticlesPaused(false);
+            };
+        })();
     </script>
 </body>
 </html>
